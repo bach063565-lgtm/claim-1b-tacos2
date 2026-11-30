@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim 1 Billion Free Tacos</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #1a1612;
+    color: #fff8eb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    padding: 0 15px;
+    font-size: 2.2rem;
+    color: #ffb703;
+    text-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+    z-index: 2;
+  }
+  #status-text {
+    color: #fb8500;
+    font-size: 1.2rem;
+    font-weight: bold;
+    height: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+    z-index: 2;
+  }
+  #taco-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    transition: transform 0.05s linear;
+  }
+  #taco-img {
+    width: 170px;
+    height: auto;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,0.6));
+    animation: floatTaco 1.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes floatTaco {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+  }
+  #taco-btn {
+    padding: 20px 44px;
+    font-size: 24px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffb703, #fb8500);
+    color: #1a1612;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(251, 133, 0, 0.5);
+    touch-action: manipulation;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  #taco-btn:hover {
+    filter: brightness(1.08);
+  }
+  #retry-btn {
+    display: none;
+    margin-top: 25px;
+    padding: 14px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #332b24;
+    color: #ffb703;
+    border: 2px solid #ffb703;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 15;
+  }
+  #retry-btn:hover {
+    background-color: #ffb703;
+    color: #1a1612;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-18px, 16px) rotate(-3deg); }
+    40% { transform: translate(18px, -16px) rotate(3deg); }
+    60% { transform: translate(-15px, -12px) rotate(-2deg); }
+    80% { transform: translate(15px, 12px) rotate(2deg); }
+  }
+  .shake-screen {
+    animation: shake 0.45s ease-in-out;
+  }
+  .particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 8;
+  }
+</style>
+</head>
+<body>
+
+  <h1>CLAIM 1 BILLION TACOS!</h1>
+  <div id="status-text">Click fast before the tacos vanish!</div>
+
+  <div id="taco-wrapper">
+    <svg id="taco-img" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+      <!-- Back Taco Shell -->
+      <path d="M 20 110 C 20 35, 200 35, 200 110 Z" fill="#d97706" stroke="#92400e" stroke-width="4"/>
+      <!-- Ground Beef / Filling -->
+      <circle cx="55" cy="85" r="14" fill="#5c2d16"/>
+      <circle cx="80" cy="75" r="16" fill="#4a220f"/>
+      <circle cx="110" cy="70" r="18" fill="#5c2d16"/>
+      <circle cx="140" cy="75" r="16" fill="#4a220f"/>
+      <circle cx="165" cy="85" r="14" fill="#5c2d16"/>
+      <!-- Lettuce -->
+      <path d="M 32 95 Q 45 65 65 82 Q 85 55 105 78 Q 125 52 145 78 Q 168 62 188 95 Z" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+      <!-- Tomatoes -->
+      <rect x="65" y="72" width="14" height="14" rx="3" fill="#ef4444" transform="rotate(15 72 79)"/>
+      <rect x="108" y="64" width="15" height="15" rx="3" fill="#dc2626" transform="rotate(-12 115 71)"/>
+      <rect x="142" y="74" width="14" height="14" rx="3" fill="#ef4444" transform="rotate(22 149 81)"/>
+      <!-- Cheese Shreds -->
+      <line x1="55" y1="88" x2="75" y2="75" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      <line x1="90" y1="78" x2="112" y2="85" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+      <line x1="125" y1="72" x2="145" y2="86" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      <line x1="78" y1="90" x2="98" y2="82" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+      <!-- Front Taco Shell -->
+      <path d="M 15 115 C 15 48, 205 48, 205 115 Q 110 128 15 115 Z" fill="#fbbf24" stroke="#b45309" stroke-width="4"/>
+      <!-- Taco Shell Spots -->
+      <circle cx="65" cy="95" r="3" fill="#d97706"/>
+      <circle cx="95" cy="82" r="4" fill="#d97706"/>
+      <circle cx="130" cy="88" r="3.5" fill="#d97706"/>
+      <circle cx="160" cy="100" r="3" fill="#d97706"/>
+      <circle cx="110" cy="105" r="3" fill="#d97706"/>
+    </svg>
+
+    <button id="taco-btn" type="button">CLAIM 1B TACOS</button>
+  </div>
+
+  <button id="retry-btn" type="button">TRY AGAIN</button>
+
+  <script>
+    const wrapper = document.getElementById('taco-wrapper');
+    const btn = document.getElementById('taco-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const text = document.getElementById('status-text');
+
+    let opacity = 1;
+    let scale = 1;
+    let isOver = false;
+    let fadeTimer = null;
+
+    const miniTacoSVG = `<svg width="36" height="24" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 20 110 C 20 35, 200 35, 200 110 Z" fill="#d97706"/>
+      <path d="M 32 95 Q 45 65 65 82 Q 85 55 105 78 Q 125 52 145 78 Q 168 62 188 95 Z" fill="#4ade80"/>
+      <circle cx="72" cy="78" r="8" fill="#ef4444"/>
+      <circle cx="145" cy="80" r="8" fill="#ef4444"/>
+      <path d="M 15 115 C 15 48, 205 48, 205 115 Q 110 128 15 115 Z" fill="#fbbf24" stroke="#b45309" stroke-width="5"/>
+    </svg>`;
+
+    function startGame() {
+      opacity = 1;
+      scale = 1;
+      isOver = false;
+      wrapper.style.display = 'flex';
+      wrapper.style.opacity = '1';
+      wrapper.style.transform = 'scale(1)';
+      retryBtn.style.display = 'none';
+      document.body.classList.remove('shake-screen');
+      document.body.style.backgroundColor = '#1a1612';
+      text.style.color = '#fb8500';
+      text.innerText = "Click fast before the tacos vanish!";
+
+      clearInterval(fadeTimer);
+      fadeTimer = setInterval(() => {
+        if (isOver) return;
+        opacity -= 0.007;
+        scale -= 0.003;
+
+        if (opacity <= 0.05) {
+          isOver = true;
+          clearInterval(fadeTimer);
+          wrapper.style.display = 'none';
+          text.style.color = '#a89f91';
+          text.innerText = "Too slow! 1 Billion Tacos vanished into thin air...";
+          retryBtn.style.display = 'inline-block';
+        } else {
+          wrapper.style.opacity = opacity;
+          wrapper.style.transform = `scale(${scale})`;
+          if (opacity < 0.45) {
+            text.style.color = '#ef4444';
+            text.innerText = "They're disappearing! Click now!!";
+          }
+        }
+      }, 50);
+    }
+
+    function playExplosionSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const bufferSize = ctx.sampleRate * 1.1;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.22));
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+
+        noise.connect(filter);
+        filter.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function createTacoExplosion(startX, startY) {
+      const colors = ['#ffb703', '#fb8500', '#ef4444', '#4ade80', '#fde047'];
+      for (let i = 0; i < 45; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+
+        if (i % 2 === 0) {
+          p.innerHTML = miniTacoSVG;
+        } else {
+          const size = Math.random() * 14 + 6;
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.borderRadius = '50%';
+          p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        let px = startX;
+        let py = startY;
+        let rot = Math.random() * 360;
+        const rotSpeed = (Math.random() - 0.5) * 20;
+
+        p.style.left = px + 'px';
+        p.style.top = py + 'px';
+        document.body.appendChild(p);
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 14 + 5;
+        let vx = Math.cos(angle) * speed;
+        let vy = Math.sin(angle) * speed - 3;
+        let pOpacity = 1;
+
+        const anim = setInterval(() => {
+          px += vx;
+          py += vy;
+          vy += 0.45;
+          rot += rotSpeed;
+          pOpacity -= 0.022;
+
+          p.style.left = px + 'px';
+          p.style.top = py + 'px';
+          p.style.transform = `rotate(${rot}deg)`;
+          p.style.opacity = pOpacity;
+
+          if (pOpacity <= 0) {
+            clearInterval(anim);
+            p.remove();
+          }
+        }, 20);
+      }
+    }
+
+    function explodeTacos() {
+      if (isOver) return;
+      isOver = true;
+      clearInterval(fadeTimer);
+
+      const rect = wrapper.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      wrapper.style.display = 'none';
+      playExplosionSound();
+      createTacoExplosion(centerX, centerY);
+
+      document.body.classList.add('shake-screen');
+      document.body.style.backgroundColor = '#331414';
+      text.style.color = '#ef4444';
+      text.innerText = "BOOM!! You clicked too hard and blew up all 1 Billion Tacos!";
+      retryBtn.style.display = 'inline-block';
+    }
+
+    btn.addEventListener('pointerdown', explodeTacos);
+    btn.addEventListener('click', explodeTacos);
+    retryBtn.addEventListener('click', startGame);
+
+    startGame();
+  </script>
+
+</body>
+</html>
